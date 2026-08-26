@@ -63,8 +63,8 @@ impl Keyboard {
     }
 }
 
-// VIA responses echo command in in resp[0] and put payload from resp[1] on
-// Vial-prefixed commands put payload starting at resp[0]
+// VIA responses echo command in in resp[0] and put payload from resp[1] on -- big-endian
+// Vial-prefixed commands put payload starting at resp[0] -- little-endian
 fn fetch_via_protocol<T: Transport>(t: &mut T) -> Result<u16> {
     let resp = t.send(&[CMD_VIA_GET_PROTOCOL_VERSION])?;
     Ok(u16::from_be_bytes([resp[1], resp[2]]))
