@@ -1,5 +1,6 @@
 use crate::transport::hid::{self, HidTransport};
 
+mod protocol;
 mod transport;
 
 fn main() {
