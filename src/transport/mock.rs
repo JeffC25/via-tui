@@ -67,30 +67,30 @@ fn build_keymap() -> Vec<u8> {
 impl Transport for MockTransport {
     fn send(&mut self, cmd: &[u8]) -> Result<[u8; MSG_LEN]> {
         let mut resp = [0u8; MSG_LEN];
-        match cmd.first() {
-            Some(&CMD_VIA_GET_PROTOCOL_VERSION) => {
+        match cmd.first().copied() {
+            Some(CMD_VIA_GET_PROTOCOL_VERSION) => {
                 resp[1..3].copy_from_slice(&MOCK_VIA_PROTOCOL.to_be_bytes());
             }
-            Some(&CMD_VIA_GET_LAYER_COUNT) => {
+            Some(CMD_VIA_GET_LAYER_COUNT) => {
                 resp[1] = MOCK_LAYERS;
             }
-            Some(&CMD_VIA_GET_KEYBOARD_VALUE) if cmd.get(1) == Some(&VIA_LAYOUT_OPTIONS) => {}
-            Some(&CMD_VIA_KEYMAP_GET_BUFFER) => {
+            Some(CMD_VIA_GET_KEYBOARD_VALUE) if cmd.get(1) == Some(&VIA_LAYOUT_OPTIONS) => {}
+            Some(CMD_VIA_KEYMAP_GET_BUFFER) => {
                 let offset = u16::from_be_bytes([cmd[1], cmd[2]]) as usize;
                 let sz = cmd[3] as usize;
                 for i in 0..sz {
                     resp[4 + i] = *self.keymap.get(offset + i).unwrap();
                 }
             }
-            Some(&CMD_VIA_VIAL_PREFIX) => match cmd.get(1) {
-                Some(&CMD_VIAL_GET_KEYBOARD_ID) => {
+            Some(CMD_VIA_VIAL_PREFIX) => match cmd.get(1).copied() {
+                Some(CMD_VIAL_GET_KEYBOARD_ID) => {
                     resp[0..4].copy_from_slice(&MOCK_VIAL_PROTOCOL.to_le_bytes());
                     resp[4..12].copy_from_slice(&MOCK_KEYBOARD_ID.to_le_bytes());
                 }
-                Some(&CMD_VIAL_GET_SIZE) => {
+                Some(CMD_VIAL_GET_SIZE) => {
                     resp[0..4].copy_from_slice(&(self.definition_xz.len() as u32).to_le_bytes());
                 }
-                Some(&CMD_VIAL_GET_DEFINITION) => {
+                Some(CMD_VIAL_GET_DEFINITION) => {
                     let block = u32::from_le_bytes([cmd[2], cmd[3], cmd[4], cmd[5]]) as usize;
                     let start = block * MSG_LEN;
                     for (i, slot) in resp.iter_mut().enumerate() {
