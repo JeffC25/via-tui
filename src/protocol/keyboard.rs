@@ -5,6 +5,7 @@ use super::definition::Definition;
 use super::kle::{self, Key, KeyKind};
 use crate::transport::Transport;
 
+#[derive(Debug)]
 pub struct Keyboard {
     pub via_protocol: u16,
     pub vial_protocol: u32,

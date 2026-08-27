@@ -1,13 +1,22 @@
-use crate::transport::hid::{self, HidTransport};
+use std::time::Duration;
 
+use app::App;
+use crossterm::event::{self, Event};
+
+mod app;
 mod protocol;
 mod transport;
 
+const TICK: Duration = Duration::from_millis(100);
+
 fn main() {
-    let devices = hid::enumerate().unwrap_or_default();
-    for dev in devices {
-        println!("{:?}", dev);
-        let opened_dev = HidTransport::open(&dev).unwrap();
-        println!("{:#?}", opened_dev.device.get_device_info());
+    let mut app = App::new();
+    while !app.should_quit {
+        if event::poll(TICK).is_ok()
+            && let Ok(Event::Key(key)) = event::read()
+            && key.kind == event::KeyEventKind::Press
+        {
+            app.on_key(key);
+        }
     }
 }
