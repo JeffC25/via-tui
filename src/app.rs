@@ -65,8 +65,6 @@ impl App {
             }
             _ => {}
         }
-        dbg!(code);
-        dbg!(self.selected);
     }
 
     fn on_key_connected(&mut self, code: KeyCode) {
@@ -90,12 +88,6 @@ impl App {
             }
             _ => {}
         }
-
-        let Screen::Connected(conn) = &self.screen else {
-            return;
-        };
-        dbg!(code);
-        dbg!(&conn.current_layer);
     }
 
     fn connect(&mut self) {
@@ -107,7 +99,6 @@ impl App {
         } else {
             HidTransport::open(&info).and_then(|mut t| Keyboard::connect(&mut t))
         };
-        dbg!(&result);
         self.screen = match result {
             Ok(keyboard) => Screen::Connected(Connected {
                 keyboard,
