@@ -79,7 +79,7 @@ impl Transport for MockTransport {
                 let offset = u16::from_be_bytes([cmd[1], cmd[2]]) as usize;
                 let sz = cmd[3] as usize;
                 for i in 0..sz {
-                    resp[4 + i] = *self.keymap.get(offset + i).unwrap();
+                    resp[4 + i] = self.keymap.get(offset + i).copied().unwrap_or(0);
                 }
             }
             Some(CMD_VIA_VIAL_PREFIX) => match cmd.get(1).copied() {

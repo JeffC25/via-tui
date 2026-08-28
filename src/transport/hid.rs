@@ -38,7 +38,7 @@ pub fn enumerate() -> Result<Vec<DeviceInfo>> {
 }
 
 pub struct HidTransport {
-    pub device: HidDevice,
+    device: HidDevice,
 }
 
 impl HidTransport {

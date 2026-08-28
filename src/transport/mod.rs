@@ -21,7 +21,7 @@ pub struct DeviceInfo {
 
 impl DeviceInfo {
     pub fn title(&self) -> String {
-        format!("{} {}", self.manufacturer, self.product_id)
+        format!("{} {}", self.manufacturer, self.product)
             .trim()
             .to_string()
     }
