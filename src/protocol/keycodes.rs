@@ -125,4 +125,15 @@ mod tests {
         assert_eq!(code("A"), Some(0x04));
         assert_eq!(code("RSft"), Some(0xE5));
     }
+
+    #[test]
+    fn unknown_code_uses_hex_and_round_trips() {
+        assert_eq!(name(0x1234), "0x1234");
+        assert_eq!(code("0x1234"), Some(0x1234));
+    }
+
+    #[test]
+    fn unrecognized_label_is_none() {
+        assert_eq!(code("nonsense"), None);
+    }
 }
