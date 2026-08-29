@@ -47,10 +47,10 @@ pub(crate) fn parse(keymap: &serde_json::Value) -> Result<Vec<Key>> {
                         y += dy;
                     }
                     if let Some(nw) = props.get("w").and_then(|v| v.as_f64()) {
-                        w += nw;
+                        w = nw;
                     }
                     if let Some(nh) = props.get("h").and_then(|v| v.as_f64()) {
-                        h += nh;
+                        h = nh;
                     }
                 }
                 _ => {}

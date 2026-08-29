@@ -1,5 +1,5 @@
-// VIA command IDs pls Vial's sub-commands sent behind 0xFE prefix
-// See: https://github.com/qmk/qmk_firmware/blobl/master/quantum/via.h
+// VIA command IDs plus Vial's sub-commands sent behind 0xFE prefix
+// See: https://github.com/qmk/qmk_firmware/blob/master/quantum/via.h
 pub const CMD_VIA_GET_PROTOCOL_VERSION: u8 = 0x01;
 pub const CMD_VIA_GET_KEYBOARD_VALUE: u8 = 0x02;
 pub const CMD_VIA_GET_LAYER_COUNT: u8 = 0x11;

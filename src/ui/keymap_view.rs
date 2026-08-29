@@ -97,7 +97,7 @@ fn key_rect(area: Rect, kx: f64, ky: f64, kw: f64, kh: f64) -> Option<Rect> {
         return None;
     }
     let w = w.min(area.right() - x);
-    let h = h.min(area.right() - y);
+    let h = h.min(area.bottom() - y);
     Some(Rect::new(x, y, w, h))
 }
 

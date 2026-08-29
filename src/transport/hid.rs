@@ -45,10 +45,10 @@ impl HidTransport {
     pub fn open(info: &DeviceInfo) -> Result<Self> {
         let api = HidApi::new().context("failed to initialize hidapi")?;
         let path = std::ffi::CString::new(info.path.clone())
-            .map_err(|_| anyhow!("device path contains an interior NUL Byte"))?;
+            .map_err(|_| anyhow!("device path contains an interior NUL byte"))?;
         let device = api
             .open_path(&path)
-            .with_context(|| format!("failed to open device{}", info.path))?;
+            .with_context(|| format!("failed to open device {}", info.path))?;
         Ok(Self { device })
     }
 }

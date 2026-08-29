@@ -57,8 +57,9 @@ impl App {
                 self.selected = self.selected.saturating_sub(1);
             }
             KeyCode::Char('j') => {
-                let last = self.devices.len() - 1;
-                self.selected = (self.selected + 1).min(last);
+                if self.selected < self.devices.len() - 1 {
+                    self.selected += 1
+                }
             }
             KeyCode::Enter => {
                 self.connect();

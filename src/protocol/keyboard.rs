@@ -15,7 +15,7 @@ pub struct Keyboard {
     pub layers: u8,
     pub rows: usize,
     pub cols: usize,
-    // Keycodes indexed [layer * rows * cols + rows + col]
+    // Keycodes indexed [layer * rows * cols + row * cols + col]
     keymap: Vec<u16>,
 }
 
@@ -64,7 +64,7 @@ impl Keyboard {
     }
 }
 
-// VIA responses echo command in in resp[0] and put payload from resp[1] on -- big-endian
+// VIA responses echo command in resp[0] and put payload from resp[1] on -- big-endian
 // Vial-prefixed commands put payload starting at resp[0] -- little-endian
 fn fetch_via_protocol<T: Transport>(t: &mut T) -> Result<u16> {
     let resp = t.send(&[CMD_VIA_GET_PROTOCOL_VERSION])?;

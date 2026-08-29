@@ -15,8 +15,8 @@ mod keymap_view;
 pub fn draw(frame: &mut Frame, app: &App) {
     match &app.screen {
         Screen::DeviceList => device_list::draw(frame, app),
-        Screen::Error(msg) => draw_error(frame, msg),
         Screen::Connected(conn) => keymap_view::draw(frame, conn),
+        Screen::Error(msg) => draw_error(frame, msg),
     }
 }
 
